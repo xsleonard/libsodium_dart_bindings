@@ -4,6 +4,7 @@ import 'package:synchronized/synchronized.dart';
 
 import 'sodium_platform.dart';
 import 'sodium_sumo_unavailable.dart';
+import 'platforms/platform_initializer.dart';
 import 'version_check.dart';
 
 /// Static class to obtain a [SodiumSumo] instance.
@@ -35,6 +36,7 @@ abstract class SodiumSumoInit {
       return _instance!;
     }
 
+    ensureSodiumPlatformInitialized();
     _instance = await SodiumPlatform.instance.loadSodiumSumo();
 
     if (kDebugMode) {

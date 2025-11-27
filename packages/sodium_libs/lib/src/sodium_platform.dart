@@ -14,13 +14,26 @@ import 'sodium_sumo_unavailable.dart';
 abstract class SodiumPlatform extends PlatformInterface {
   static final Object _token = Object();
 
-  static late SodiumPlatform _instance;
+  static SodiumPlatform? _instance;
 
   /// Default constructor
   SodiumPlatform() : super(token: _token);
 
   /// Returns the currently loaded native instance of this plugin
-  static SodiumPlatform get instance => _instance;
+  static SodiumPlatform get instance {
+    final instance = _instance;
+    if (instance == null) {
+      throw StateError(
+        'SodiumPlatform has not been initialized. '
+        'Call SodiumInit.init() or SodiumSumoInit.init() before accessing '
+        'the platform instance.',
+      );
+    }
+    return instance;
+  }
+
+  /// Indicates whether a platform implementation has been registered.
+  static bool get isRegistered => _instance != null;
 
   /// Overrides or initializes the plugin with the given [instance].
   static set instance(SodiumPlatform instance) {
